@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSTYLE — Homecoming</title>
+<meta name="claude:search" content="Concept presentation for a luxury KNX smart-home integrator: a storyboard of a homecoming hero film that flows straight into the homepage. The last frame expands into the site, where one villa moves from night to morning to evening as you scroll, followed by services with icons, numbers and selected residences. Dark, architectural, quiet-luxury style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0d;--bg2:#161513;--ink:#ece6dc;--dim:#9a9388;--line:#2a2824;--acc:#cdb894;--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid rgba(236,230,220,.5);border-radius:30px;font-size:14px;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ЧАСТЬ 1. СЦЕНАРИЙ ДЛЯ КЛИЕНТА ============ -->
+<style>
+.cover{min-height:100svh;display:grid;align-content:end;padding:0 0 clamp(40px,9vh,96px);position:relative;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,13,.2),rgba(14,14,13,.95))}
+.cover .wrap{position:relative;z-index:1;width:100%}
+.kick{font-size:13px;color:var(--acc);margin-bottom:18px}
+.cover h1{font-size:clamp(64px,12vw,168px)}
+.cover p{max-width:560px;color:#ddd6ca;font-size:18px;margin:18px 0 0}
+</style>
+<header class="cover">
+<img src="s1.webp" alt="">
+<div class="wrap">
+<div class="kick">LSTYLE · главная страница · сценарий hero-ролика</div>
+<h1>Возвращение</h1>
+<p>20 секунд, без звука, в цикле. Ролик заканчивается ровно там, где начинается сайт.</p>
+</div>
+</header>
+
+<style>
+.idea{padding:clamp(80px,14vh,150px) 0;background:var(--bg2)}
+.idea h2{font-size:clamp(32px,4.4vw,58px);max-width:20ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;margin-top:56px}
+.rules b{display:block;font-weight:500;margin-bottom:6px}
+.rules p{margin:0;color:var(--dim)}
+</style>
+<section class="idea"><div class="wrap">
+<h2>Клиент покупает не KNX. Он покупает чувство, что о нём уже позаботились.</h2>
+<div class="rules">
+<div><b>Один человек, одна ситуация</b><p>Поздний прилёт, дорога домой, усталость. Ситуация понятна любому владельцу дома.</p></div>
+<div><b>Технологии не видно</b><p>Ни телефона, ни приложения, ни панелей. Видно только то, что дом делает сам.</p></div>
+<div><b>Финал ролика = сайт</b><p>Последний кадр становится первым экраном. Зритель не замечает, где кончается фильм.</p></div>
+</div>
+</div></section>
+
+<style>
+.board{padding:clamp(60px,10vh,120px) 0}
+.board h2{font-size:clamp(32px,4.4vw,58px);margin-bottom:12px}
+.board>.wrap>p{color:var(--dim);margin:0 0 64px}
+.shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);align-items:center;padding:36px 0;border-top:1px solid var(--line)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.shot .n{display:flex;gap:16px;align-items:baseline;color:var(--acc);font-size:14px;font-variant-numeric:tabular-nums}
+.shot .n span{font-family:"Cormorant Garamond",serif;font-size:56px;line-height:1;color:var(--ink)}
+.shot h3{font-size:34px;margin:10px 0 12px}
+.shot p{margin:0 0 14px;color:#d6cfc3}
+.shot small{display:block;color:var(--dim);font-size:14px;border-left:2px solid var(--acc);padding-left:12px}
+.shot.key h3::after{content:" — главный жест";font-size:18px;color:var(--acc)}
+@media(max-width:800px){.shot{grid-template-columns:1fr}}
+</style>
+<section class="board"><div class="wrap">
+<h2>Раскадровка</h2>
+<p>Семь кадров. Свет за окнами всегда ночной: она прилетает около 23:00.</p>
+<div id="shots"></div>
+</div></section>
+
+<style>
+.prod{padding:0 0 clamp(60px,10vh,110px)}
+.prod .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);padding:0;border:1px solid var(--line)}
+.prod div{background:var(--bg);padding:26px 24px}
+.prod b{display:block;font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:400;line-height:1.1}
+.prod span{color:var(--dim);font-size:14px}
+.note{color:var(--dim);font-size:13px;text-align:center;margin:28px var(--pad) 0}
+</style>
+<section class="prod">
+<div class="wrap">
+<div><b>20 с</b><span>hero-версия в цикле, без звука</span></div>
+<div><b>45 с</b><span>полная версия со звуком для соцсетей и презентаций</span></div>
+<div><b>1 героиня</b><span>одна и та же во всех версиях</span></div>
+<div><b>3 дома</b><span>Дубай, Стамбул, Средиземноморье</span></div>
+</div>
+<p class="note">Цифры о компании на сайте ниже условные, подставим реальные.</p>
+</section>
+
+<!-- ============ ПЕРЕХОД: КАДР 7 → САЙТ ============ -->
+<style>
+.bridge{height:260vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.frame{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--iy,16%) var(--ix,20%) round var(--r,10px));will-change:clip-path}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 28s ease-in-out infinite alternate;transform-origin:60% 55%}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-.5%)}}
+.pin .ru{position:absolute;left:0;right:0;top:5vh;text-align:center;font-size:15px;color:var(--dim);transition:opacity .4s}
+.pin .ru b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(26px,3vw,40px);color:var(--ink)}
+.heroTxt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(36px,9vh,90px);max-width:760px;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.heroTxt.on{opacity:1;transform:none}
+.heroTxt h1{font-size:clamp(42px,6.4vw,88px)}
+.heroTxt p{margin:16px 0 26px;color:#e8e1d4;max-width:520px}
+.heroTxt .row{display:flex;gap:12px;flex-wrap:wrap}
+.pin::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%),linear-gradient(90deg,rgba(0,0,0,.45),transparent 60%);opacity:var(--sh,0);pointer-events:none}
+.heroTxt{z-index:2}
+</style>
+<section class="bridge" id="bridge">
+<div class="pin">
+<div class="frame"><img src="s7.webp" alt="Villa on the water at night, every light on"></div>
+<div class="ru" id="ru"><b>Ролик заканчивается — начинается сайт</b>кадр 7 становится первым экраном</div>
+<div class="heroTxt" id="heroTxt">
+<h1>Your home, ready before you are.</h1>
+<p>KNX smart homes for private residences in Dubai, Istanbul and the Mediterranean.</p>
+<div class="row"><a class="btn fill" href="#contact">Talk to us</a><a class="btn" href="/portfolio">View portfolio</a></div>
+</div>
+</div>
+</section>
+
+<!-- ============ ЧАСТЬ 2. ГЛАВНАЯ СТРАНИЦА ============ -->
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);font-size:14px;opacity:0;pointer-events:none;transition:opacity .6s,background .4s}
+nav.on{opacity:1;pointer-events:auto}
+nav.solid{background:rgba(14,14,13,.86);backdrop-filter:blur(12px)}
+nav b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;letter-spacing:.06em}
+nav span{display:flex;gap:26px;align-items:center}
+nav .btn{min-height:38px;padding:0 16px}
+@media(max-width:760px){nav span a:not(.btn){display:none}}
+</style>
+<nav id="nav" lang="en"><b>LSTYLE</b><span><a href="#services">Services</a><a href="/portfolio">Portfolio</a><a href="#process">Process</a><a href="#architects">Architects</a><a class="btn" href="#contact">Talk to us</a></span></nav>
+
+<main lang="en">
+<style>
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats div{padding:40px 20px 36px 0}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(44px,5vw,68px);line-height:1}
+.stats span{color:var(--dim);font-size:14px}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats"><div class="wrap">
+<div><b>15+</b><span>years designing KNX systems</span></div>
+<div><b>120+</b><span>private residences delivered</span></div>
+<div><b>3</b><span>markets: Dubai, Istanbul, Mediterranean</span></div>
+<div><b>24/7</b><span>remote care after handover</span></div>
+</div></section>
+
+<style>
+.intro{padding:clamp(80px,14vh,150px) 0}
+.intro h2{font-size:clamp(32px,4.4vw,58px);max-width:22ch}
+.intro p{color:var(--dim);max-width:56ch;margin:22px 0 0}
+</style>
+<section class="intro"><div class="wrap">
+<h2>Light, climate, sound and security that follow your day, not a screen.</h2>
+<p>We design, install and look after KNX systems for private homes. Scroll on and spend one day in a house we would build.</p>
+</div></section>
+
+<style>
+.day{height:440vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.stage img:first-child{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 55%);pointer-events:none}
+.cap{position:absolute;left:var(--pad);bottom:clamp(28px,7vh,64px);z-index:2;max-width:440px}
+.clock{font-family:"Cormorant Garamond",serif;font-size:clamp(60px,9vw,120px);line-height:1;font-variant-numeric:tabular-nums}
+.cap h3{font-size:30px;margin:6px 0 6px}
+.cap p{margin:0;color:#f1ebe0;transition:opacity .5s}
+.keys{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:6px;padding:8px;background:rgba(20,18,16,.5);backdrop-filter:blur(10px);border-radius:14px}
+.keys button{all:unset;cursor:pointer;min-width:132px;min-height:44px;padding:0 14px;border-radius:9px;font-size:14px;color:#d9d2c6;display:flex;align-items:center;gap:10px}
+.keys i{width:7px;height:7px;border-radius:50%;background:#6a645b;transition:background .5s,box-shadow .5s}
+.keys .on{color:#fff;background:rgba(255,255,255,.08)}
+.keys .on i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.keys button:focus-visible{outline:2px solid var(--acc)}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);z-index:2}
+@media(max-width:760px){.keys{top:84px;transform:none;grid-auto-flow:column;left:var(--pad);right:auto}.keys button{min-width:0;padding:0 10px;font-size:13px}}
+</style>
+<section class="day" id="day">
+<div class="stage" id="stage">
+<img src="s7.webp" alt="Night, arrival scene on">
+<img src="night.webp" alt="Night, curtains closed, house asleep">
+<img src="morning.webp" alt="Morning, lights off, curtains open">
+<img src="evening.webp" alt="Dusk, one lounge zone lit">
+<div class="keys" id="keys"></div>
+<div class="cap"><div class="clock" id="clock">23:40</div><h3 id="sceneName">Welcome home</h3><p id="sceneLine"></p></div>
+<div class="bar" id="bar"></div>
+</div>
+</section>
+
+<style>
+.svc{padding:clamp(80px,14vh,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head h2{font-size:clamp(32px,4.4vw,58px)}
+.link{font-size:15px;border-bottom:1px solid var(--acc);padding-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid article{background:var(--bg);padding:30px 24px 38px;transition:background .3s}
+.grid article:hover{background:var(--bg2)}
+.grid svg{width:40px;height:40px;stroke:var(--acc);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:26px}
+.grid h3{font-family:Manrope,sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;line-height:1.3}
+.grid p{color:var(--dim);margin:0;font-size:15px}
+</style>
+<section class="svc" id="services"><div class="wrap">
+<div class="head"><h2>What we do</h2><a class="link" href="#contact">Discuss your project →</a></div>
+<div class="grid" id="svcGrid"></div>
+</div></section>
+
+<style>
+.pf{padding:0 0 clamp(80px,14vh,150px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards a{display:block;position:relative;overflow:hidden;border-radius:6px}
+.cards img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cards a:hover img{transform:scale(1.05)}
+.cards div{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
+.cards h3{font-size:28px}
+.cards span{font-size:14px;color:#d8d1c5}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.cards img{aspect-ratio:16/10}}
+</style>
+<section class="pf" id="portfolio"><div class="wrap">
+<div class="head"><h2>Selected residences</h2><a class="link" href="/portfolio">View all projects →</a></div>
+<div class="cards">
+<a href="/portfolio"><img src="evening.webp" alt="Villa on Palm Jumeirah at dusk" loading="lazy"><div><h3>Villa on the water</h3><span>Palm Jumeirah, Dubai · lighting, climate, pool, security</span></div></a>
+<a href="/portfolio"><img src="istanbul.webp" alt="Yalı on the Bosphorus at blue hour" loading="lazy"><div><h3>Bosphorus yalı</h3><span>Istanbul · lighting scenes, shading, multi-room audio</span></div></a>
+<a href="/portfolio"><img src="med.webp" alt="Cliffside villa terrace at dusk" loading="lazy"><div><h3>Cliffside villa</h3><span>Mediterranean · garden lighting, climate, network</span></div></a>
+</div>
+</div></section>
+
+<style>
+.proc{padding:clamp(80px,14vh,150px) 0;background:var(--bg2)}
+.proc h2{font-size:clamp(32px,4.4vw,58px);margin-bottom:48px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;counter-reset:s}
+.steps div{border-top:1px solid var(--line);padding-top:18px}
+.steps b{display:block;font-weight:600;margin-bottom:6px}
+.steps b::before{counter-increment:s;content:counter(s);color:var(--acc);margin-right:12px;font-family:"Cormorant Garamond",serif;font-size:22px}
+.steps p{margin:0;color:var(--dim);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="proc" id="process"><div class="wrap">
+<h2>One manager, from first call to every year after</h2>
+<div class="steps">
+<div><b>Conversation</b><p>We learn how you live: who is home, when, and what should never need thinking about.</p></div>
+<div><b>Design</b><p>Scenes, drawings and a fixed proposal. You see your house working before a cable is laid.</p></div>
+<div><b>Coordination</b><p>We work inside your architect's programme, from first fix to final finishes.</p></div>
+<div><b>Installation</b><p>Our own engineers install and programme the system, tested room by room.</p></div>
+<div><b>Handover</b><p>We live with the house for a few days, tune every scene and show you the essentials.</p></div>
+<div><b>Care</b><p>Remote monitoring, updates and a personal manager on call for as long as you own the home.</p></div>
+</div>
+</div></section>
+
+<style>
+.arch{padding:clamp(80px,14vh,150px) 0}
+.arch .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+.arch h2{font-size:clamp(30px,3.8vw,50px);margin-bottom:18px}
+.arch ul{list-style:none;padding:0;margin:0 0 28px;color:#d6cfc3}
+.arch li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.arch .wrap{grid-template-columns:1fr}}
+</style>
+<section class="arch" id="architects"><div class="wrap">
+<img src="host.webp" alt="The homeowner smiling in her entrance hall at night" loading="lazy">
+<div>
+<h2>For architects and interior designers</h2>
+<ul>
+<li>Keypads and switches in your finishes, not ours</li>
+<li>Drawings and specifications in your format</li>
+<li>Early involvement, so walls are never opened twice</li>
+</ul>
+<a class="btn" href="#contact">Partner with us</a>
+</div>
+</div></section>
+
+<style>
+.cta{position:relative;min-height:80svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.cta div{position:relative;padding:0 var(--pad)}
+.cta h2{font-size:clamp(38px,5.6vw,76px);max-width:16ch;margin:auto}
+.cta p{color:#e0d9cd;margin:18px 0 28px}
+footer{border-top:1px solid var(--line);padding:36px var(--pad) 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--dim);font-size:14px}
+footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;color:var(--ink);letter-spacing:.06em}
+</style>
+<section class="cta" id="contact">
+<img src="night.webp" alt="" loading="lazy">
+<div>
+<h2>Tell us about your home</h2>
+<p>A personal manager replies within one business day.</p>
+<a class="btn fill" href="#contact">Book a call</a>
+</div>
+</section>
+<footer><b>LSTYLE</b><span>Dubai · Istanbul · Mediterranean</span><span>WhatsApp · Email</span><span>© 2026</span></footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+
+// --- storyboard
+const shots=[
+["0:00–0:03","Дорога","Ночь, заднее сиденье. Она возвращается после долгого перелёта и смотрит на огни Дубая. Усталость, ни одной улыбки: эмоция ещё впереди.","Свет: холодные отражения города на стекле."],
+["0:03–0:05","Ворота","Дом ещё спит. Машина подъезжает, въезд открывается сам. Единственный свет — фары.","Что делает дом: узнаёт машину и открывает въезд."],
+["0:05–0:08","Дорожка","Светильники загораются один за другим, навстречу ей. Дом ведёт её к двери.","Что делает дом: сцена «Прибытие», свет по маршруту."],
+["0:08–0:11","Дом просыпается","Подсветка бассейна, ступени, первая лампа в гостиной. Свет включается зонами, без спешки.","Что делает дом: сцены освещения KNX."],
+["0:11–0:14","Выключатель","Ключи на консоль, туфли в сторону. Рука по привычке тянется к выключателю — и замирает: свет уже горит.","Это «кружка» ролика: маленькая человеческая деталь, которую запоминают."],
+["0:14–0:16","Улыбка","Первая улыбка за весь ролик. Плечи опускаются: она дома.","Эмоция, ради которой снят ролик."],
+["0:16–0:20","Дом встретил","Камера выходит на террасу. Дом светится целиком, и кадр останавливается.","Этот кадр становится первым экраном сайта."]];
+$('shots').innerHTML=shots.map((s,i)=>`<article class="shot${i===4?' key':''}"><img src="s${i+1}.webp" alt="Кадр ${i+1}: ${s[1]}" loading="lazy"><div><div class="n"><span>${i+1}</span>${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><small>${s[3]}</small></div></article>`).join('');
+
+// --- services (categories after Custom Controls)
+const I={
+auto:'<path d="M5 19V10l7-6 7 6v9"/><path d="M9 19v-5h6v5"/><circle cx="12" cy="10" r="1.2"/>',
+light:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+av:'<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14" r="3.2"/><circle cx="12" cy="7" r="1"/>',
+cinema:'<rect x="3" y="4" width="18" height="11" rx="1"/><path d="M6 20c0-1.7 1.3-3 3-3s3 1.3 3 3M12 20c0-1.7 1.3-3 3-3s3 1.3 3 3"/>',
+wifi:'<path d="M4.5 10a11 11 0 0 1 15 0M7.5 13.2a6.5 6.5 0 0 1 9 0M10.4 16.3a2.3 2.3 0 0 1 3.2 0"/><circle cx="12" cy="19" r=".8"/>'};
+const svc=[["auto","Home automation","Lighting, climate, shading and security designed as one KNX system."],["light","Lighting control","Scenes for every hour of the day, keypads in the finishes of your interior."],["av","Audio video","Music in every room, invisible speakers, one simple remote."],["cinema","Home cinema","Private cinemas and media rooms, designed, installed and calibrated."],["wifi","Network and WiFi","Enterprise-grade network that keeps the whole house reliably online."]];
+$('svcGrid').innerHTML=svc.map(s=>`<article><svg viewBox="0 0 24 24" aria-hidden="true">${I[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
+
+// --- day scenes
+const scenes=[[1420,"Welcome home","Arrival scene: the path, the pool and the living room light up as you walk in."],[1470,"Goodnight","One touch: curtains close, doors lock, the pool glows low."],[1860,"Morning","Curtains open with the sun. Coffee, not settings."],[2670,"Evening","Dinner scene. Light where you are, calm everywhere else."]];
+const imgs=[...$('stage').querySelectorAll('img')],keys=$('keys');
+keys.innerHTML=scenes.map((s,i)=>`<button data-i="${i}"><i></i>${s[1]}</button>`).join('');
+const kb=[...keys.children];let cur=-1;
+const bridge=$('bridge'),pin=bridge.firstElementChild,day=$('day'),nav=$('nav');
+function prog(el){const r=el.getBoundingClientRect(),t=el.offsetHeight-innerHeight;return clamp(-r.top/t,0,1)}
+function render(){
+ // bridge: frame 7 grows into the hero
+ const b=prog(bridge),e=ease(clamp(b/.7,0,1)),narrow=innerWidth<760;
+ pin.style.setProperty('--iy',(1-e)*(narrow?26:16)+'%');pin.style.setProperty('--ix',(1-e)*(narrow?6:20)+'%');pin.style.setProperty('--r',(1-e)*10+'px');pin.style.setProperty('--sh',e);
+ $('ru').style.opacity=1-clamp(b/.35,0,1);
+ $('heroTxt').classList.toggle('on',b>.72);
+ const past=bridge.getBoundingClientRect().bottom<innerHeight*1.02;
+ nav.classList.toggle('on',b>.8||past);nav.classList.toggle('solid',bridge.getBoundingClientRect().bottom<0);
+ // day
+ const p=prog(day),k=p*(scenes.length-1),i=Math.min(Math.floor(k),scenes.length-2),f=k-i,t=ease(clamp((f-.2)/.6,0,1));
+ imgs.forEach((im,j)=>{im.style.opacity=j<=i?1:j===i+1?t:0;im.style.transform=`scale(${1.02+p*.05})`});
+ const m=scenes[i][0]+(scenes[i+1][0]-scenes[i][0])*f,mm=Math.round(m)%1440;
+ $('clock').textContent=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');
+ $('bar').style.width=p*100+'%';
+ const s=f>.5?i+1:i;
+ if(s!==cur){cur=s;const L=$('sceneLine');L.style.opacity=0;$('sceneName').textContent=scenes[s][1];setTimeout(()=>{L.textContent=scenes[s][2];L.style.opacity=1},200);kb.forEach((x,j)=>x.classList.toggle('on',j===s))}
+}
+let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;render()})}},{passive:true});
+addEventListener('resize',render);render();
+kb.forEach((x,j)=>x.addEventListener('click',()=>{const t=day.offsetHeight-innerHeight;scrollTo({top:day.offsetTop+t*(j/(scenes.length-1))+2,behavior:'smooth'})}));
+}
+</script>
+</body>
+</html>
