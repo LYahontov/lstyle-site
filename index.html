@@ -163,7 +163,7 @@ nav .btn{min-height:38px;padding:0 16px}
 </div></section>
 
 <style>
-.day{height:440vh;position:relative}
+.day{height:540vh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .stage img:first-child{opacity:1}
@@ -185,7 +185,8 @@ nav .btn{min-height:38px;padding:0 16px}
 <div class="stage" id="stage">
 <img src="s7.webp" alt="Night, arrival scene on">
 <img src="night.webp" alt="Night, curtains closed, house asleep">
-<img src="morning.webp" alt="Morning, lights off, curtains open">
+<img src="morning.webp" alt="Morning, low sun, lights off, curtains open">
+<img src="day.webp" alt="Midday, curtains half drawn against the heat">
 <img src="evening.webp" alt="Dusk, one lounge zone lit">
 <div class="keys" id="keys"></div>
 <div class="cap"><div class="clock" id="clock">23:40</div><h3 id="sceneName">Welcome home</h3><p id="sceneLine"></p></div>
@@ -320,7 +321,7 @@ const svc=[["auto","Home automation","Lighting, climate, shading and security de
 $('svcGrid').innerHTML=svc.map(s=>`<article><svg viewBox="0 0 24 24" aria-hidden="true">${I[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
 
 // --- day scenes
-const scenes=[[1420,"Welcome home","Arrival scene: the path, the pool and the living room light up as you walk in."],[1470,"Goodnight","One touch: curtains close, doors lock, the pool glows low."],[1860,"Morning","Curtains open with the sun. Coffee, not settings."],[2670,"Evening","Dinner scene. Light where you are, calm everywhere else."]];
+const scenes=[[1420,"Welcome home","Arrival scene: the path, the pool and the living room light up as you walk in."],[1470,"Goodnight","One touch: curtains close, doors lock, the pool glows low."],[1860,"Morning","Curtains open with the sun. Coffee, not settings."],[2220,"Midday","Curtains draw against the heat. Rooms stay cool, nobody touches a thing."],[2670,"Evening","Dinner scene. Light where you are, calm everywhere else."]];
 const imgs=[...$('stage').querySelectorAll('img')],keys=$('keys');
 keys.innerHTML=scenes.map((s,i)=>`<button data-i="${i}"><i></i>${s[1]}</button>`).join('');
 const kb=[...keys.children];let cur=-1;
